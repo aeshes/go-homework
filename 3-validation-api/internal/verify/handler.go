@@ -19,7 +19,7 @@ func NewVerifyHandler(router *http.ServeMux, dependencies VerifyHandlerDependenc
 		Config: dependencies.Config,
 	}
 	router.HandleFunc("POST /email/send", handler.Send())
-	router.HandleFunc("GET /email/verify", handler.Verify())
+	router.HandleFunc("GET /email/verify/{hash}", handler.Verify())
 }
 
 func (handler *VerifyHandler) Send() http.HandlerFunc {
